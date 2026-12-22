@@ -226,9 +226,10 @@ h2{font-size:2rem;font-weight:400;text-align:center;margin:0 0 14px}
 .rs-body .canvas{width:var(--cw);cursor:pointer}
 .rs-cap{font-size:.88rem;line-height:1.4;color:var(--muted);text-align:center;align-self:end;padding-bottom:4px}
 .rs-cap.below{align-self:start;padding:6px 0 0}
-.rs-lbl{font-size:.95rem;line-height:1.3;color:var(--muted);text-align:center;margin-top:4px}
+.rs-lbl{font-size:.95rem;line-height:1.3;color:var(--muted);text-align:center;margin:4px 0 2px;padding:5px 0;border-top:1.2px solid #4a4a4a;border-bottom:.8px solid #4a4a4a}   /* a table header, with rules above and below */
 .rs-lbl.ours{color:var(--ink);font-weight:600}
-.rs-down{text-align:center;font-size:1.6rem;line-height:1;color:#9a9a9a}
+.rs-arrow{display:flex;justify-content:center;opacity:0;pointer-events:none;margin:-4px 0 -6px}
+.rs-arrow svg{width:40px;height:20px;fill:#3a3a3a}
 
 /* bibtex */
 pre{background:var(--soft);border-radius:10px;padding:22px 24px;overflow-x:auto;font-size:.85rem;position:relative;margin:0}

@@ -357,10 +357,12 @@ function renderResults(mi, ti) {  // one column per sample: original model on to
   const cols = (SAMPLES.results[m.id][t.id] || []).slice(0, 3).map(x => ({ x, cells: [], p: {} }));
   body.style.setProperty('--n', cols.length);
   const gap = () => el('div', { className: 'rs-gap' });
+  // one faint arrow between the rows: it appears once the original models have drawn and fades while ours draw
+  const arrow = el('div', { className: 'rs-arrow' }, '<svg viewBox="0 0 40 20" aria-hidden="true"><path d="M5.5 3h29a1.5 1.5 0 0 1 1.2 2.4L21.2 17.1a1.5 1.5 0 0 1-2.4 0L4.3 5.4A1.5 1.5 0 0 1 5.5 3z"/></svg>');
   // each column's caption goes under its drawings, as a label
   const caps = () => [gap(), ...cols.map(({ x }) => el('div', { className: 'rs-cap below', title: x.instr }, caption(t.id, x))), gap()];
   [['base', 'Original model'], null, ['ours', 'Ours']].forEach(row => {
-    if (!row) { body.append(gap(), ...cols.map(() => el('div', { className: 'rs-down' }, '&darr;')), gap()); return; }
+    if (!row) { arrow.style.gridColumn = `span ${cols.length}`; body.append(gap(), arrow, gap()); return; }
     const [key, label] = row;
     const lbl = el('div', { className: 'rs-lbl' + (key === 'ours' ? ' ours' : '') }, label); lbl.style.gridColumn = `span ${cols.length}`;
     body.append(gap(), lbl, gap(), gap());   // the label above its row of drawings
@@ -378,8 +380,12 @@ function renderResults(mi, ti) {  // one column per sample: original model on to
   const draw = (cs, key, alive) => Promise.all(cs.map(c => c.p[key] && play(c.p[key].paths, c.p[key].size, () => alive(c))));
   const both = async (cs, alive) => {
     cs.forEach(c => Object.values(c.p).forEach(reset));
+    arrow.getAnimations().forEach(a => a.cancel());
     await draw(cs, 'base', alive);
-    await new Promise(r => setTimeout(r, 350));
+    if (!cs.some(alive)) return;
+    arrow.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: .3, transform: 'none' }], { duration: 500, easing: 'ease-out', fill: 'forwards' });
+    await new Promise(r => setTimeout(r, 550));
+    arrow.animate([{ opacity: .3 }, { opacity: 0 }], { duration: 1100, delay: 250, easing: 'ease-in', fill: 'forwards', composite: 'replace' });
     await draw(cs.filter(alive), 'ours', alive);
   };
   cols.forEach(col => col.cells.forEach(c => c.onclick = () => { const tok = Symbol(); col.tok = tok; both([col], k => k.tok === tok && token === rs.token); }));
