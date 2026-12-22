@@ -348,7 +348,7 @@ transferSpace($('#tf-map'));
 const rs = { m: 0, t: 0, token: 0, seen: false };
 const caption = (task, s) => (task === 'text-shapes' ? shapes(s.short) : s.short) || (task === 'complex-figure' ? (s.id.startsWith('bender') ? 'Bender-Gestalt figure' : 'Rey–Osterrieth figure') : 'Close the polygon');
 RESULTS.forEach((m, k) => $('#model-dots').appendChild(el('button', { className: 'chip', onclick: () => renderResults(k, rs.t) }, m.name)));
-function renderResults(mi, ti) {  // one column per sample: original model on top, ours below
+function renderResults(mi, ti) {  // one column per sample: original model on top, ours below, each under its label
   ti = (ti + BENCH.length) % BENCH.length; Object.assign(rs, { m: mi, t: ti });
   const m = RESULTS[mi], t = BENCH[ti], token = ++rs.token;
   document.querySelectorAll('#model-dots .chip').forEach((c, j) => c.classList.toggle('on', j === mi));
@@ -362,7 +362,8 @@ function renderResults(mi, ti) {  // one column per sample: original model on to
   [['base', 'Original model'], null, ['ours', 'Ours']].forEach(row => {
     if (!row) { body.append(gap(), ...cols.map(() => el('div', { className: 'rs-down' }, '&darr;')), gap()); return; }
     const [key, label] = row;
-    body.append(el('div', { className: 'rs-lbl' + (key === 'ours' ? ' ours' : '') }, label));
+    const lbl = el('div', { className: 'rs-lbl' + (key === 'ours' ? ' ours' : '') }, label); lbl.style.gridColumn = `span ${cols.length}`;
+    body.append(gap(), lbl, gap(), gap());   // the label above its row of drawings
     cols.forEach(col => {
       const o = col.x[key], c = canvasBox(null);
       if (o.parsed) { const p = panel({ canvas: col.x.canvas, view: col.x.view, input: col.x.input, refInput: t.id === 'complex-figure', layers: [{ cmd: o.cmd, color: INK.out, animate: true }] }); c.appendChild(p.svg); col.p[key] = p; }
