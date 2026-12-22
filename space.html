@@ -127,6 +127,12 @@ line-height:1.5;margin-left:8px;box-shadow:0 1px 0 color-mix(in srgb,var(--accen
 .bib-used b{font-weight:600;color:var(--secondary)}
 .view-button{font:inherit;font-size:12px;padding:5px 12px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
 .view-button:hover{background:var(--soft)}
+.paper-bar{text-align:center;padding:2px 0 14px;margin-bottom:16px;border-bottom:1px solid var(--border);line-height:1.45}   /* the paper, its authors and their institutions */
+.paper-bar a{color:inherit;text-decoration:none}.paper-bar a:hover{text-decoration:underline}
+.paper-bar-title{font-size:15px;font-weight:600;color:var(--text)}
+.paper-bar-authors{font-size:13px;color:var(--text);margin-top:3px}
+.paper-bar-sub{max-width:760px;margin:10px auto 0;font-size:13px;color:var(--secondary);text-wrap:balance}
+.paper-bar-affils{font-size:12px;color:var(--secondary)}.paper-bar-affils sup{margin-left:8px}.paper-bar-affils sup:first-child{margin-left:0}
 .view-button[aria-pressed="true"]{background:var(--soft);font-weight:600}a.view-button{text-decoration:none}.close-button{width:30px;height:30px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}.close-button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}@media(max-width:600px){.header{display:block}.header-tools{flex-wrap:wrap;gap:8px;margin-top:10px}}
 body.bib-mode .chart-container,body.bib-mode .legend-stack,body.bib-mode .toolbar,body.bib-mode details.section{display:none!important}
 @media(max-width:700px){.bib-row{grid-template-columns:1fr;gap:6px}.bib-cats{flex-direction:row;flex-wrap:wrap}}
@@ -184,7 +190,7 @@ if (window.self !== window.top) {
   const st = document.createElement('style');
   st.textContent = `
 html.embedded,html.embedded body{overflow:hidden}
-html.embedded .below-map,html.embedded .header,html.embedded .toolbar,html.embedded .legend-title,html.embedded #zoom-reset,html.embedded .zoom-hint{display:none}
+html.embedded .below-map,html.embedded .paper-bar,html.embedded .header,html.embedded .toolbar,html.embedded .legend-title,html.embedded #zoom-reset,html.embedded .zoom-hint{display:none}
 html.embedded main{padding:0;max-width:none}
 html.embedded .chart-container{border:0;border-radius:0;padding:0}
 html.embedded #map .cond-line,html.embedded #map .task-mark>line{pointer-events:none}
@@ -233,6 +239,10 @@ html.ts-intro #map .project-mark{animation:ts-fade 1.4s ease}
 </script>
 </head>
 <body><main>
+<div class="paper-bar"><a class="paper-bar-title" href="index.html">Measuring and Improving Drawing Abilities in Vision-Language Models through the Lens of Human Cognition</a>
+<div class="paper-bar-authors"><a href="https://potpov.github.io/marco-cipriano/" target="_blank" rel="noopener">Marco Cipriano</a><sup>1</sup>, Hannah Gao<sup>2</sup>, <a href="https://www.idanshenfeld.com" target="_blank" rel="noopener">Idan Shenfeld</a><sup>2</sup>, <a href="http://gerard.demelo.org" target="_blank" rel="noopener">Gerard de Melo</a><sup>1</sup>, <a href="https://groups.csail.mit.edu/vision/torralbalab/" target="_blank" rel="noopener">Antonio Torralba</a><sup>2</sup>, <a href="https://yael-vinker.github.io/website/" target="_blank" rel="noopener">Yael Vinker</a><sup>2,3</sup></div>
+<div class="paper-bar-affils"><sup>1</sup>Hasso Plattner Institute <sup>2</sup>MIT CSAIL <sup>3</sup>Weizmann Institute of Science</div>
+<p class="paper-bar-sub">The full interactive task space from the paper: human drawing tasks and computational drawing methods, placed by their source of content and degree of transformation, together with our benchmark and training tasks.</p></div>
 <header class="header"><h1 id="view-title">Drawing task space</h1><div class="header-tools"><button class="view-button" id="guide-toggle" type="button">How to read this map ↓</button><button class="view-button" id="bib-toggle" type="button" aria-pressed="false">Bibliography</button><a class="view-button close-button" id="project-link" href="index.html" aria-label="Back to the project page" title="Back to the project page"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></a></div></header>
 
 <section id="bib-view" hidden aria-label="Bibliography">

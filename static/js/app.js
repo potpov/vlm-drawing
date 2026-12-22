@@ -218,6 +218,48 @@ miniSpace($('#bm-map'), BENCH, {
     return canvasBox(s.input ? panel({ canvas: s.canvas, view: s.view, input: s.input }).svg : el('div', { className: 'empty-draw' }, 'no input image')); },
 });
 
+/* ---------- the drawing format: a pen moves to the first point (M), then draws a line to each next one (L) ---------- */
+function penDemo(fig) {
+  const S = [40, 40], P = [[110, 380], [400, 140], [380, 420]], N = 504;   // canvas coordinates, as in the benchmark
+  const X0 = 52, Y0 = 46, K = 232 / N, at = ([x, y]) => [X0 + x * K, Y0 + y * K];
+  const add = (p, tag, attrs = {}, text) => { const e = node(tag, attrs); if (text != null) e.textContent = text; p.appendChild(e); return e; };
+  const d = P.map((q, i) => `${i ? 'L' : 'M'} ${q.join(' ')}`);
+  const svg = add(fig, 'svg', { viewBox: '0 0 336 290', role: 'img', 'aria-label': `A pen moves to (${P[0]}) without drawing, then draws straight lines through the next points: <path d="${d.join(' ')}"/>` });
+  const code = add(svg, 'text', { x: 168, y: 20, 'text-anchor': 'middle', class: 'pd-code' });
+  add(code, 'tspan', {}, '<path d="');
+  const parts = d.map((c, i) => { if (i) add(code, 'tspan', {}, ' '); return add(code, 'tspan', { class: i ? 'l' : 'm' }, c); });
+  add(code, 'tspan', {}, '"/>');
+  add(svg, 'rect', { x: X0, y: Y0, width: N * K, height: N * K, rx: 6, class: 'pd-canvas' });
+  const s = at(S), q = P.map(at);
+  const move = add(svg, 'line', { x1: s[0], y1: s[1], x2: s[0], y2: s[1], class: 'pd-move' });
+  const segs = q.slice(1).map((b, i) => { const a = q[i], e = add(svg, 'line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'pd-line' });
+    return { a, b, e, len: Math.hypot(b[0] - a[0], b[1] - a[1]) }; });
+  const LBL = [[-8, 'end'], [8, 'start'], [8, 'start']];
+  const pts = q.map((p, i) => { const g = add(svg, 'g', { class: 'pd-pt' });
+    add(g, 'circle', { cx: p[0], cy: p[1], r: 3.2 }); add(g, 'text', { x: p[0] + LBL[i][0], y: p[1] + 4, 'text-anchor': LBL[i][1] }, `(${P[i].join(', ')})`); return g; });
+  const pen = add(svg, 'g', { class: 'pd-pen' });   // a pencil, its tip at the origin
+  add(pen, 'path', { d: 'M0 0L3.9-8.9L21.5-26.5L26.5-21.5L8.9-3.9Z', class: 'body' }); add(pen, 'path', { d: 'M0 0L1.7-3.9L3.9-1.7Z', class: 'tip' });
+  const T = [[500, 1100], [1900, 1200], [3400, 1200]], END = 4600, FADE = 6000, LOOP = 6700;   // [start, duration] of M and of each L
+  const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  const state = t => {   // t in ms within one loop
+    const u = ([t0, dur]) => Math.max(0, Math.min(1, (t - t0) / dur)), ease = x => x < .5 ? 2 * x * x : 1 - (1 - x) ** 2 * 2;
+    const k = T.map(x => ease(u(x))), fade = 1 - u([FADE, 500]);
+    const cur = k.findLastIndex(x => x > 0), i = Math.max(0, cur);
+    const p = i === 0 ? mix(s, q[0], k[0]) : mix(segs[i - 1].a, segs[i - 1].b, k[i]);
+    pen.setAttribute('transform', `translate(${p[0]} ${p[1]})`); pen.style.opacity = fade;
+    const m = mix(s, q[0], k[0]); move.setAttribute('x2', m[0]); move.setAttribute('y2', m[1]); move.style.opacity = k[0] > 0 ? .9 * fade : 0;
+    segs.forEach((g, j) => { g.e.style.strokeDasharray = g.len; g.e.style.strokeDashoffset = g.len * (1 - k[j + 1]); g.e.style.opacity = k[j + 1] > 0 ? fade : 0; });
+    pts.forEach((g, j) => g.style.opacity = (k[j] >= 1 ? 1 : 0) * fade);
+    parts.forEach((e, j) => e.classList.toggle('on', cur === j && t < END));
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { state(END + 500); return; }
+  let t0 = null, run = false;
+  const frame = now => { if (!run) { t0 = null; return; } if (t0 == null) t0 = now; state((now - t0) % LOOP); requestAnimationFrame(frame); };
+  state(0);
+  new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) requestAnimationFrame(frame); }, { threshold: .3 }).observe(fig);
+}
+penDemo($('#pen-demo'));
+
 /* ---------- training explorer ---------- */
 const LEAD = { colorcopy: 'colored_curves_copy:26' };  // the example a task opens with
 const lead = (list, id) => [...list.filter(x => x.id === id), ...list.filter(x => x.id !== id)];

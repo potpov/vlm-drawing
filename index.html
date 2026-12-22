@@ -104,10 +104,16 @@
         <p>Hover over or tap a task on the map to see an example.</p>
       </div>
     </div>
+    <div class="bm-intro dr-intro">
+      <div class="bm-text">
+        <p>Every drawing is a sequence of polylines, written as move-to (M) and line-to (L) commands.</p>
+        <p><b>M</b> lifts the pen and moves it to a point, and <b>L</b> draws a straight line from there to the next point.</p>
+      </div>
+      <figure id="pen-demo" class="pen-demo"></figure>
+    </div>
     <div class="bm box">
       <h3 class="box-title">How do models perform?</h3>
       <div class="bm-text bm-findings">
-        <p>Every drawing is a sequence of polylines, written as move-to (M) and line-to (L) commands.</p>
         <p>We evaluate <b>20 open-weight and closed-source VLMs</b>. The strongest plot functions well, but most struggle to place strokes precisely: 15 of the 20 almost never manage to close a polygon with a single straight line.</p>
         <p><b>Models often know what to draw but fail to draw it.</b> For the three models we later train, a VLM judge accepts the reasoning on this polygon task in 99–100% of cases, yet none of their drawings are correct.</p>
         <p>Below are example drawings from three open-weight models and Claude Opus 5. The paper reports the full results.</p>

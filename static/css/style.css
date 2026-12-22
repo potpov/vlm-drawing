@@ -168,6 +168,16 @@ h2{font-size:2rem;font-weight:400;text-align:center;margin:0 0 14px}
 .explorer{display:grid;grid-template-columns:200px 1fr;gap:20px;border:1px solid var(--line);border-radius:12px;padding:18px}
 .tr-intro+.explorer,.bm-intro+.box{margin-top:40px}
 .tf-intro{margin-bottom:40px}
+.dr-intro{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:36px}   /* the drawing format, with the pen */
+.pen-demo{margin:0;width:100%;max-width:340px;justify-self:center}
+.pen-demo svg{width:100%;height:auto;display:block;overflow:visible}
+.pd-code{font:12.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#8a8a8a}
+.pd-code .m.on{fill:#363636;font-weight:700}.pd-code .l.on{fill:var(--blue);font-weight:700}
+.pd-canvas{fill:#fff;stroke:#e2e2e2}
+.pd-move{stroke:#8a8a8a;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:4 4}
+.pd-line{stroke:var(--blue);stroke-width:2.4;stroke-linecap:round}
+.pd-pt circle{fill:#363636}.pd-pt text{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#555}
+.pd-pen .body{fill:#fff;stroke:#363636;stroke-width:1.2;stroke-linejoin:round}.pd-pen .tip{fill:#363636}
 .tf-mark{transition:opacity .9s ease}
 .tf-label{font-size:17px;font-weight:600;letter-spacing:.02em;fill:#ce5c25;opacity:0;transition:opacity .8s ease}
 .tf-arrow{opacity:0;transition:opacity .5s}
@@ -175,7 +185,7 @@ h2{font-size:2rem;font-weight:400;text-align:center;margin:0 0 14px}
 .tf-arrow path+path{fill:#ce5c25;stroke:none}
 .box{border:1px solid var(--line);border-radius:12px;padding:18px 18px 22px}
 /* a box's title, inside it */
-.box-title{margin:0 0 20px;padding:0 2px 12px;border-bottom:1px solid #efefef;font-size:1.15rem;font-weight:500}
+.box-title{margin:0 0 20px;padding:0 2px 12px;border-bottom:1px solid #efefef;font-size:1.15rem;font-weight:700}
 .explorer .box-title{grid-column:1/-1;margin:0}
 .nav h4{margin:14px 0 4px;font-size:.78rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .nav h4:first-child{margin-top:0}
