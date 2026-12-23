@@ -3,7 +3,7 @@
 const LINKS = {
   arxiv: 'https://arxiv.org/abs/2612.37223',
   code: 'https://github.com/potpov/vlm-drawing-code',
-  dataset: 'https://huggingface.co/datasets/sketchingsquad/whiteboard-bench',
+  dataset: 'https://huggingface.co/datasets/sketchingsquad/vlm-drawing-data',
 };
 
 const MODELS = {
