@@ -1032,8 +1032,8 @@ if (window.self !== window.top) (() => {
   }
   const ours = on => ['benchmark', 'training'].forEach(id => { const c = document.getElementById(id); if (c.checked !== on) { c.checked = on; if (c.onchange) c.onchange(); } });
   const STEPS = [   // [how long it stays, what it does]; step k adds the class sk, which the styles in the head use
-    [300],                                          // the axes, shown from the start
-    [500],
+    [100],                                          // the axes, shown from the start
+    [200],
     [2000],                                         // the human drawing tasks, with the three figures
     [2700, drawProcess],                            // the design process
     [1800],                                         // the computational methods
@@ -1070,6 +1070,6 @@ if (window.self !== window.top) (() => {
   let led = false;
   addEventListener('message', e => { if (e.source !== parent) return; if (e.data === 'ts:hello') led = true; if (e.data === 'ts:go') start(); if (e.data === 'ts:skip') finish(); });
   post('ts:ready');
-  setTimeout(() => { if (!led) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: .5 }).observe(wrap); }, 1500);
+  setTimeout(() => { if (!led) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: .1 }).observe(wrap); }, 1500);
 })();
 </script></body></html>

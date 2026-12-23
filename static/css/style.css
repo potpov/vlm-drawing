@@ -66,6 +66,9 @@ h2{font-size:2rem;font-weight:400;text-align:center;margin:0 0 14px}
 .drop-btn{font-size:1rem;display:inline-flex;align-items:center;gap:14px;padding:11px 26px;
   border-radius:999px;border:1.5px solid #cfcfcf;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .drop-btn:hover{border-color:#8a8a8a}
+a.drop-btn{text-decoration:none}
+.full-map{display:inline-block;padding:6px 16px;border-radius:999px;background:#eef3fc;color:#1d3f8f}   /* the way to the full task space */
+.full-map a{color:inherit;font-weight:600}
 .drop-btn[aria-expanded="true"]{background:#363636;border-color:#363636;color:#fff}
 .drop-btn{scroll-margin-top:24px}
 .chev{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s}

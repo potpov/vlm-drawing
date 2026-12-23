@@ -464,23 +464,16 @@ function fitTagline() {
 fitTagline(); addEventListener('resize', fitTagline); if (document.fonts) document.fonts.ready.then(fitTagline);
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $('#gallery').classList.add('in'); o.disconnect(); } }, { threshold: .2 }).observe($('#gallery'));
 
-/* ---------- task space: its introduction starts as soon as the top of the map scrolls into view ---------- */
+/* ---------- task space: its introduction starts as soon as any of the map scrolls into view ---------- */
 {
   const box = $('.ts-embed'), frame = box.querySelector('iframe'); let started = false;   // asked again until the map says it has started, since it may load before or after this script
   const tell = m => frame.contentWindow && frame.contentWindow.postMessage(m, '*');
   const check = () => { const r = box.getBoundingClientRect();
-    if (!started && r.top <= innerHeight * .85 && r.bottom >= innerHeight * .2) tell('ts:go'); };
+    if (!started && r.top < innerHeight && r.bottom > 0) tell('ts:go'); };
   addEventListener('message', e => { if (e.source !== frame.contentWindow) return; if (e.data === 'ts:ready') { tell('ts:hello'); check(); } if (e.data === 'ts:start') started = true; });
   frame.addEventListener('load', () => { tell('ts:hello'); check(); });
   addEventListener('scroll', () => requestAnimationFrame(check), { passive: true });
   addEventListener('resize', check);
-  // "How to read this map" in the text above the map opens the guide and goes to it
-  $('#task-space a.to-guide').addEventListener('click', e => {
-    e.preventDefault();
-    const b = $('.drop-btn[aria-controls="ts-guide"]');
-    if (b.getAttribute('aria-expanded') !== 'true') b.click();
-    b.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
 }
 
 /* ---------- task space: guide and bibliography drop-downs ---------- */
