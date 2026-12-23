@@ -2,8 +2,8 @@
 
 const LINKS = {
   arxiv: 'https://arxiv.org/abs/2612.37223',
-  code: null,  // set to the repository URL after review
-  dataset: null,  // set to the dataset URL after review
+  code: 'https://github.com/potpov/vlm-drawing-code',
+  dataset: 'https://huggingface.co/datasets/sketchingsquad/whiteboard-bench',
 };
 
 const MODELS = {
