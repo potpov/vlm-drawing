@@ -1,7 +1,7 @@
 // Page metadata. Drawings live in samples.js (server predictions); TRAIN.ex lists extra static examples cropped from the paper figures.
 
 const LINKS = {
-  arxiv: null, // set to the arXiv URL once available
+  arxiv: 'https://arxiv.org/abs/2612.37223',
   code: null,  // set to the repository URL after review
   dataset: null,  // set to the dataset URL after review
 };
