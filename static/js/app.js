@@ -7,7 +7,7 @@ const INK = { out: '#1f4fc4', target: '#239b3a', ref: '#c2c2c2', black: '#1d1d1d
 /* ---------- header links ---------- */
 for (const [k, url] of Object.entries(LINKS)) {
   const b = $(`#btn-${k}`);
-  if (url) { b.href = url; b.classList.remove('disabled'); b.removeAttribute('data-tip'); }
+  if (url) { b.href = url; b.target = '_blank'; b.rel = 'noopener'; b.classList.remove('disabled'); b.removeAttribute('data-tip'); }
   else b.addEventListener('click', e => e.preventDefault());
 }
 // Opened from a folder (file://), there is no web server to find a page from a short link ("space", "folder/"):
